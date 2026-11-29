@@ -160,6 +160,11 @@ def main():
     """Run the full pipeline from input CSV to exported report."""
     transactions = load_transactions("data/transactions.csv")
     cleaned = clean_transactions(transactions)
+
+    if cleaned.empty:
+        print("Error: No expenses found in this file.")
+        sys.exit(1)
+
     categorized = categorize_all(cleaned)
     summary = summarize_by_category(categorized)
 
