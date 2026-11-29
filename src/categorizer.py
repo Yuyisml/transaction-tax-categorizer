@@ -94,7 +94,11 @@ def clean_transactions(df):
     cleaned.columns = cleaned.columns.str.strip().str.lower()
 
     # Fail clearly if the CSV does not match the expected bank export schema.
-    missing = REQUIRED_COLUMNS - set(cleaned.columns)
+    missing = []
+    for col in REQUIRED_COLUMNS:
+        if col not in cleaned.columns:
+            missing.append(col)
+
     if missing:
         print(f"Error: CSV is missing required column(s): {', '.join(sorted(missing))}")
         sys.exit(1)
