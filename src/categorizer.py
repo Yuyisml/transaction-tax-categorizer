@@ -168,8 +168,12 @@ def main():
     categorized = categorize_all(cleaned)
     summary = summarize_by_category(categorized)
 
+    # Format currency on a display copy so the numeric column stays intact for summing.
+    display_summary = summary.copy()
+    display_summary["amount"] = display_summary["amount"].map(lambda a: f"${a:,.2f}")
+
     print("\n=== Deduction Summary ===")
-    print(summary.to_string(index=False))
+    print(display_summary.to_string(index=False))
     print(f"\nTotal Expenses: ${summary['amount'].sum():,.2f}\n")
 
     export_results(categorized, "output/categorized_transactions.csv")
