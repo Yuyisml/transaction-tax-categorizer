@@ -1,7 +1,7 @@
 """Transaction Tax Categorizer.
 
 Reads a bank transaction CSV, sorts business expenses into tax deduction
-categories using keyword rules, prints a summary, and exports a CSV.
+categories using keyword rules, prints a summary, and exports a CSV and an Excel report.
 """
 
 import os
@@ -156,6 +156,15 @@ def export_results(df, output_path):
     print(f"Saved {len(df)} categorized expenses to '{output_path}'.")
 
 
+def export_excel(transactions_df, summary_df, output_path):
+    """Save the categorized transactions and summary to a multi-sheet Excel workbook."""
+    os.makedirs(os.path.dirname(output_path), exist_ok=True)
+    with pd.ExcelWriter(output_path, engine="openpyxl") as writer:
+        transactions_df.to_excel(writer, sheet_name="Transactions", index=False)
+        summary_df.to_excel(writer, sheet_name="Summary", index=False)
+    print(f"Saved Excel tax report to '{output_path}'.")
+
+
 def main():
     """Run the full pipeline from input CSV to exported report."""
     transactions = load_transactions("data/transactions.csv")
@@ -177,6 +186,7 @@ def main():
     print(f"\nTotal Expenses: ${summary['amount'].sum():,.2f}\n")
 
     export_results(categorized, "output/categorized_transactions.csv")
+    export_excel(categorized, summary, "output/tax_report.xlsx")
 
 
 if __name__ == "__main__":
