@@ -117,7 +117,7 @@ Possible future additions: Rich, Matplotlib, SQLite, FastAPI, and the Plaid API.
 
 ## Demo
 
-Video Walkthrough: [Add Demo Video Link Here]
+Video Walkthrough: https://youtu.be/Ot_B_TWjocM
 
 
 ## Repository Structure
